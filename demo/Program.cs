@@ -130,7 +130,7 @@ namespace demo.Abstraction
 
             #region partial
 
-            // partial class: allows splitting the class code into multiple files.
+            //// partial class: allows splitting the class code into multiple files.
             // partial method: lets you declare a method in one part and define it in another.
             // Used to organize big classes or work in teams without file conflicts.
 
