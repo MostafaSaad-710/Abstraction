@@ -1,142 +1,223 @@
-﻿using System;
-using System.Drawing;
-using System.Numerics;
-
-namespace demo.Abstraction
+﻿namespace Assighment
 {
-    //internal abstract class Shape
-    //{
-    //    public double Dim01 { get; set; }
-    //    public double Dim02 { get; set; }
+    public class Duration
+    {
+        public int Hours { get; set; }
+        public int Minutes { get; set; }
+        public int Seconds { get; set; }
 
-    //    // Abstarct Method : Like Virtual method without implementation
-    //    public abstract double GetArea();
+        public Duration()
+        {
 
-    //    // Abstract Property : Like Virtual method without implementation
-    //    public abstract double Perimeter { get; }
+        }
+        public Duration(int h, int m, int s)
+        {
+            Hours = h;
+            Minutes = m;
+            Seconds = s;
+        }
 
-    //}
+        public Duration(int n)
+        {
+            Hours = n / 3600;
+            Minutes = (n % 3600) / 60;
+            Seconds = (n % 3600) % 60;
+        }
 
-    //internal class Rectangle : Shape /* impelement and inherit from shape */
-    //{
-    //    public override double GetArea()
-    //    {
-    //        return Dim01 * Dim02;
-    //    }
+        // Operator OverLoading
 
-    //    public override double Perimeter
-    //    {
-    //        get
-    //        {
-    //            return (Dim01 + Dim02) * 2;
-    //        }
-    //    }
+        public static Duration operator +(Duration a, Duration b)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours + b.Hours,
+                Minutes = a.Minutes + b.Minutes,
+                Seconds = a.Seconds + b.Seconds
+            };
 
-    //}
-     
+        }
+
+        public static Duration operator +(Duration a, int n)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours + (n / 3600),
+                Minutes = a.Minutes + ((n % 3600) / 60),
+                Seconds = a.Seconds + ((n % 3600) % 60)
+            };
+        }
+
+        public static Duration operator +(int n, Duration a)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours + (n / 3600),
+                Minutes = a.Minutes + ((n % 3600) / 60),
+                Seconds = a.Seconds + ((n % 3600) % 60)
+            };
+        }
+        public static Duration operator ++(Duration a)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours,
+                Minutes = a.Minutes + 1,
+                Seconds = a.Seconds
+            };
+        }
+        public static Duration operator --(Duration a)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours,
+                Minutes = a.Minutes - 1,
+                Seconds = a.Seconds
+            };
+        }
+        public static Duration operator -(Duration a, Duration b)
+        {
+            return new Duration()
+            {
+                Hours = a.Hours - b.Hours,
+                Minutes = a.Minutes - b.Minutes,
+                Seconds = a.Seconds - b.Seconds
+            };
+
+        }
+
+        public static bool operator >(Duration a, Duration b)
+        {
+            if (a.Hours == b.Hours)
+            {
+                if (a.Minutes == b.Minutes)
+                {
+                    return a.Seconds > b.Seconds;
+                }
+                return a.Minutes > b.Minutes;
+            }
+            return a.Hours > b.Hours;
+        }
+
+        public static bool operator <(Duration a, Duration b)
+        {
+            if (a.Hours == b.Hours)
+            {
+                if (a.Minutes == b.Minutes)
+                {
+                    return a.Seconds < b.Seconds;
+                }
+                return a.Minutes < b.Minutes;
+            }
+            return a.Hours < b.Hours;
+        }
+        public override string ToString()
+        {
+            return $" Hours: {Hours}, Minutes: {Minutes}, Seconds: {Seconds}";
+        }
+
+    }
+
+
+    public static class Maths
+    {
+        public static double Add(double a, double b)
+        {
+            return a + b;
+        }
+
+        public static double Subtract(double a, double b)
+        {
+            return a - b;
+        }
+
+        public static double Multiply(double a, double b)
+        {
+            return a * b;
+        }
+
+        public static double Divide(double a, double b)
+        {
+            return a / b;
+        }
+
+
+    }
     internal class Program
     {
         static void Main(string[] args)
         {
 
-            #region Abstraction
-            // 4. Abstraction :
-            // abstract : C# keyword [class - methods - properties]
-            // Abstract class
-            // Abstract method
-            // Abstract property
+            // first Project:
 
-            // 2D shape
+            #region Required Constructors
+            //Duration D1 = new Duration(1, 10, 15);
+            //Console.WriteLine(D1.ToString());
 
-            //Rectangle rec = new Rectangle() { Dim01 = 10, Dim02 = 10 }; 
+            //Duration D2 = new Duration(3600);
+            //Console.WriteLine(D2.ToString());
 
-            //Console.WriteLine(rec.Perimeter );
-            //Console.WriteLine( rec.GetArea() );
-            //rec.print();
+            //Duration D3 = new Duration(7800);
+            //Console.WriteLine(D3.ToString());
+
+            //Duration D4 = new Duration(666);
+            //Console.WriteLine(D4.ToString());
 
             #endregion
 
-            #region Operator Overloading
-            //Complex number : real , imag
-            // 4 + 3 i
+            #region Operator OverLoading
 
-            //Operator_Overloading.Complex C01 = new Operator_Overloading.Complex() { Real = 3, Imag = 4 };
-            //Operator_Overloading.Complex C02 = new Operator_Overloading.Complex() { Real = 4, Imag = 2 };
+            //Duration D1 = new Duration(1, 10, 15);
+            //Duration D2 = new Duration(7800);  
+            //Duration D3;
 
-            //Console.WriteLine(C01);
-            //Console.WriteLine(C02);
+            //Console.WriteLine( D1);
+            //Console.WriteLine( D2);
 
-            //Console.WriteLine(C01 + C02);
+            //// 1. D3 = D1 + D2
+            //D3 = D1 + D2;
+            //Console.WriteLine( D3);
 
-            //++ --
-            // Unary operator
+            //// 2. D3 = D1 + 7800
+            //D3 = D1 + 7800;
+            //Console.WriteLine( D3);
 
-            //Console.WriteLine( C01);
-            //C01++;
-            //Console.WriteLine(C01);
+            //// 3. D3 = 666 + D3
+            //D3 = 666 + D3;
+            //Console.WriteLine( D3);
 
-            //Console.WriteLine( );
+            //// 4. D3 = ++D1 (Increase one minute)
+            //D3 = ++D1;
+            //Console.WriteLine( D3);
 
-            //Console.WriteLine(C02);
-            //Operator_Overloading.Complex C03 = C02++;
+            //// 5. D3 = --D2 (Decrease one minute)
+            //D3 = --D2;
+            //Console.WriteLine( D3);
 
-            //Console.WriteLine(C02);
+            //// 6. D1 = D1 - D2
+            //D1 = D1 - D2;
+            //Console.WriteLine( D1);
 
-
-
-            // Comparsion Operator Binary : > < =< >=
-
-
-            //if (C01 > C02)
+            //// 7. if (D1 > D2)
+            //if (D1 > D2)
             //{
-            //    Console.WriteLine("C01 is greater than C02");
+            //    Console.WriteLine("D1 is greater than D2");
             //}
-            //else { Console.WriteLine("C01 is NOT greater than C02"); }
-
-
-            #endregion
-
-            #region User Define Casting Operator
-
-            //Operator_Overloading.Complex C01 = new Operator_Overloading.Complex() { Real = 3, Imag = 4 };
-
-            //string s = (string) C01;
-            //// (string) : Convert Complex Number To String
-
-            ////Operator Overloading
-            //// User Define Casting Operator
-
-            //Console.WriteLine(s);
-
-            //int x = (int) C01;
-            //Console.WriteLine(x);
+            //else
+            //{
+            //    Console.WriteLine("D1 is NOT greater than D2");
+            //}
 
             #endregion
 
-            #region Static
+            //Second Project: 
 
-            // static means the member belongs to the class, not the object.
-            // You can use it without creating an object (no need for 'new').
-            // Used with variables, methods, and classes you don’t need to create objects from.
+            #region Second Project
 
+            //Console.WriteLine(Maths.Add(5, 3));
+            //Console.WriteLine(Maths.Subtract(5, 3));
+            //Console.WriteLine(Maths.Multiply(5, 3));
+            //Console.WriteLine(Maths.Divide(10, 2)); 
             #endregion
-
-            #region sealed
-            // sealed class: cannot be inherited by any other class.
-            // sealed method: cannot be overridden in a derived class.
-            // sealed property: cannot be overridden if it's part of a virtual/override chain.
-
-            #endregion
-
-            #region partial
-
-            // partial class: allows splitting the class code into multiple files.
-            // partial method: lets you declare a method in one part and define it in another.
-            // Used to organize big classes or work in teams without file conflicts.
-
-            #endregion
-
-
 
         }
     }
